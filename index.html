@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Family AI 4.3.8 — Personality & Memory</title>
+<title>Family AI 2.0</title>
 <style>
 :root{--bg:#10151e;--panel:#1a2230;--bubble:#263344;--text:#f1f5fa;--muted:#9aaabd;--accent:#36c992;--border:#344052}body.light{--bg:#f3f6fa;--panel:#fff;--bubble:#e9eff5;--text:#15202d;--muted:#64748b;--border:#d7e0e8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif}.app{width:100%;max-width:none;margin:0;height:100dvh;height:100svh;display:flex;flex-direction:column}header{display:flex;align-items:center;gap:12px;padding:14px 15px;background:var(--panel);border-bottom:1px solid var(--border)}.logo{width:43px;height:43px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:#083e2c;font-size:24px;font-weight:900}.head{flex:1}.head b{font-size:19px}.head small{display:block;color:var(--muted)}button{cursor:pointer;border:0}header button{background:var(--bubble);color:var(--text);border-radius:12px;padding:10px;font-size:18px}.chat{flex:1;overflow:auto;padding:18px max(12px,calc((100vw - 900px)/2));display:flex;flex-direction:column;gap:12px}.message{max-width:min(85%,720px);padding:12px 14px;border-radius:17px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.bot{align-self:flex-start;background:var(--bubble);border-bottom-left-radius:5px}.user{align-self:flex-end;background:#198b69;color:white;border-bottom-right-radius:5px}.who{font-size:11px;opacity:.65;margin-bottom:5px}.empty{margin:auto;text-align:center;color:var(--muted);max-width:320px;line-height:1.6}.chips{display:flex;gap:7px;overflow:auto;padding:9px 12px}.chips button{flex-shrink:0;background:var(--bubble);color:var(--text);border-radius:20px;padding:8px 12px}.composer{display:flex;gap:8px;padding:12px;background:var(--panel);border-top:1px solid var(--border);padding-bottom:max(12px,env(safe-area-inset-bottom))}input{min-width:0;flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:13px;font-size:16px;outline:none}.send{background:var(--accent);color:#083e2c;border-radius:13px;padding:0 17px;font-size:22px}.hint{font-size:11px;text-align:center;color:var(--muted);background:var(--panel);padding:0 8px 8px}dialog{border:1px solid var(--border);border-radius:18px;background:var(--panel);color:var(--text);max-width:95%;width:420px;padding:20px}dialog::backdrop{background:#0009}dialog input{width:100%;margin:7px 0}dialog button{border-radius:10px;padding:10px 14px;margin:4px;background:var(--bubble);color:var(--text)}dialog .primary{background:var(--accent);color:#083e2c}h3{margin-top:0}p{line-height:1.5}
 
@@ -187,7 +187,7 @@ header .logo::first-letter{line-height:1}
 @media(prefers-reduced-motion:reduce){.welcome-star,.empty-star{animation:none!important}}
 </style></head>
 <body>
-<section id="accountGate" aria-label="Регистрация Family AI"><form class="account-panel" id="accountSetup"><div class="account-star">✦</div><h2>Добро пожаловать в Family AI!</h2><p>Создайте свой личный профиль. Это понадобится только при первом запуске на этом устройстве.</p><label for="accountFirst">Ваше имя</label><input id="accountFirst" maxlength="40" autocomplete="given-name" placeholder="Например, Галина" required><label for="accountLast">Ваша фамилия</label><input id="accountLast" maxlength="50" autocomplete="family-name" placeholder="Фамилия" required><label for="accountAvatar">Выберите аватар</label><select id="accountAvatar"><option>🙂</option><option>👩</option><option>👨</option><option>👵</option><option>👴</option><option>🧑</option><option>🌟</option><option>💚</option></select><div id="accountError" class="account-error" aria-live="polite"></div><button type="submit">Создать аккаунт 💚</button><p>Данные остаются в браузере этого устройства. Пароль и почта не нужны.</p></form></section><div class="app"><header><div class="logo">F</div><div class="head"><b>Family AI</b><small>● Локальный помощник · версия 4.3.6 · Gemini · Smart Memory</small></div><button id="profileBtn" title="Член семьи">👤</button><button id="historyBtn" title="История чатов">☰</button><button id="learnBtn" title="Научить ответу">＋</button><button id="themeBtn" title="Тема">☼</button><button id="toolsBtn" title="Инструменты">▦</button><button id="settingsBtn" title="Настройки">⚙</button></header>
+<section id="accountGate" aria-label="Регистрация Family AI"><form class="account-panel" id="accountSetup"><div class="account-star">✦</div><h2>Добро пожаловать в Family AI!</h2><p>Создайте свой личный профиль. Это понадобится только при первом запуске на этом устройстве.</p><label for="accountFirst">Ваше имя</label><input id="accountFirst" maxlength="40" autocomplete="given-name" placeholder="Например, Галина" required><label for="accountLast">Ваша фамилия</label><input id="accountLast" maxlength="50" autocomplete="family-name" placeholder="Фамилия" required><label for="accountAvatar">Выберите аватар</label><select id="accountAvatar"><option>🙂</option><option>👩</option><option>👨</option><option>👵</option><option>👴</option><option>🧑</option><option>🌟</option><option>💚</option></select><div id="accountError" class="account-error" aria-live="polite"></div><button type="submit">Создать аккаунт 💚</button><p>Данные остаются в браузере этого устройства. Пароль и почта не нужны.</p></form></section><div class="app"><header><div class="logo">F</div><div class="head"><b>Family AI</b><small>✦ Titanium Glass · Family AI 2.0 · Gemini</small></div><button id="profileBtn" title="Член семьи">👤</button><button id="historyBtn" title="История чатов">☰</button><button id="learnBtn" title="Научить ответу">＋</button><button id="themeBtn" title="Тема">☼</button><button id="toolsBtn" title="Инструменты">▦</button><button id="settingsBtn" title="Настройки">⚙</button></header>
 <main class="chat" id="chat" aria-live="polite"></main>
 <div id="photoDraft" class="photo-draft"><img id="photoThumb" alt="Выбранная фотография"><span>📷 Фото готово к отправке</span><button id="removePhoto" type="button">Убрать</button></div>
 <form class="composer" id="form"><input id="input" placeholder="Напиши сообщение..." autocomplete="off" maxlength="1000" aria-label="Сообщение"><button id="photoBtn" type="button" title="Прикрепить фотографию" aria-label="Прикрепить фотографию">＋</button><input type="file" id="photoInput" accept="image/*"><button id="voiceBtn" type="button" title="Продиктовать сообщение" aria-label="Продиктовать сообщение">🎙</button><button id="stopBtn" type="button">■ Стоп</button><button class="send" type="submit" aria-label="Отправить">➤</button></form><div class="hint">Smart Memory · переписки и воспоминания сохраняются на этом устройстве.</div></div>
@@ -1231,6 +1231,40 @@ function compactGeminiContext(message,history){
   'Текущее сообщение пользователя: '+String(message).slice(0,850),
   'Ответь на ТЕКУЩЕЕ сообщение, учитывая предыдущие реплики. Если пользователь говорит «он», «это», «да» или «понравилось», соотнеси с темой разговора. Не пересказывай историю без просьбы. Обычно отвечай 3–5 содержательными предложениями, дружелюбно и естественно, без лишней воды. Если вопрос простой или пользователь просит кратко — отвечай короче; если просит подробностей — подробнее. Учитывай индивидуальную настройку длины ответов.'].filter(Boolean).join('\n\n');
 }
+// Повторяем только временные сетевые сбои, не повторяем ошибки лимита или отмену пользователем.
+function isTransientGeminiError(error){
+ const status=Number(error?.status||0);
+ if([408,500,502,503,504,520,522,524].includes(status))return true;
+ if(status===429||status===401||status===403||status===400)return false;
+ return error instanceof TypeError || /network|failed to fetch|timeout|timed out|fetch failed/i.test(String(error?.message||''));
+}
+function geminiDelay(ms,signal){return new Promise((resolve,reject)=>{
+ if(signal.aborted){reject(new DOMException('Отменено','AbortError'));return}
+ const timer=setTimeout(()=>{signal.removeEventListener('abort',onAbort);resolve()},ms);
+ function onAbort(){clearTimeout(timer);reject(new DOMException('Отменено','AbortError'))}
+ signal.addEventListener('abort',onAbort,{once:true});
+})}
+async function askGeminiWithRetry(message,history,signal,onRetry){
+ for(let attempt=0;attempt<2;attempt++){
+  if(signal.aborted)throw new DOMException('Отменено','AbortError');
+  const attemptController=new AbortController();
+  const onAbort=()=>attemptController.abort();
+  signal.addEventListener('abort',onAbort,{once:true});
+  if(signal.aborted)attemptController.abort();
+  const timer=setTimeout(()=>attemptController.abort(),attempt===0?35000:45000);
+  try{return await askFamilyGemini(message,history,attemptController.signal)}
+  catch(err){
+   if(signal.aborted)throw new DOMException('Отменено','AbortError');
+   const timedOut=attemptController.signal.aborted;
+   if(attempt===1||(!timedOut&&!isTransientGeminiError(err))) {
+    if(timedOut)throw new Error('Gemini не успел ответить. Попробуй ещё раз.');
+    throw err;
+   }
+   onRetry?.();
+   await geminiDelay(900,signal);
+  }finally{clearTimeout(timer);signal.removeEventListener('abort',onAbort)}
+ }
+}
 async function askFamilyGemini(message,history,signal){
  const contextualMessage=compactGeminiContext(message,history);
  const res=await fetch(FAMILY_GEMINI_URL,{
@@ -1238,7 +1272,7 @@ async function askFamilyGemini(message,history,signal){
   body:JSON.stringify({message:contextualMessage,history:[]}),signal
  });
  let data;try{data=await res.json()}catch{throw Error('Сервер вернул некорректный ответ')}
- if(!res.ok)throw Error((typeof data?.error==='string'?data.error: data?.error?.message)||'Ошибка сервера ('+res.status+')');
+ if(!res.ok){const err=new Error((typeof data?.error==='string'?data.error: data?.error?.message)||'Ошибка сервера ('+res.status+')');err.status=res.status;throw err;}
  const reply=typeof data.reply==='string'?data.reply.trim():'';
  if(!reply)throw Error('Gemini не вернул текст');
  return reply;
@@ -1359,19 +1393,20 @@ async function send(text){
  if(navigator.onLine){
   const wait=createStar('Gemini думает…');
   const controller=new AbortController();pendingController=controller;$('stopBtn').classList.add('show');
-  const timeout=setTimeout(()=>controller.abort(),25000);
   try{
    const history=smartGeminiHistory(text);
-   const reply=await askFamilyGemini(text,history,controller.signal);
+   const reply=await askGeminiWithRetry(text,history,controller.signal,()=>{
+    if(current===requestId)wait.setLabel('Соединение задерживается. Пробую ещё раз…');
+   });
    if(current!==requestId)return;
    wait.bubble.remove();intelTrackBot(reply);await animatedAnswer(reply);return;
   }catch(e){
    if(current!==requestId)return;
    wait.bubble.remove();
-   if(e.name==='AbortError'){await animatedAnswer('Запрос остановлен или превышено время ожидания.');return}
+   if(e.name==='AbortError'){await animatedAnswer('Запрос остановлен.');return}
    console.warn('Gemini недоступен:',e);
-   await animatedAnswer('⚠️ Не удалось подключиться к Gemini: '+String(e.message||e)+'.\n\nПроверь Cloudflare Worker и доступ к интернету. Я не буду выдавать локальный ответ за ответ Gemini.');return;
-  }finally{clearTimeout(timeout);if(current===requestId){pendingController=null;$('stopBtn').classList.remove('show')}}
+   await animatedAnswer('⚠️ Gemini пока не ответил: '+String(e.message||e)+'.\n\nПопробуй ещё раз чуть позже. Переписка сохранена.');return;
+  }finally{if(current===requestId){pendingController=null;$('stopBtn').classList.remove('show')}}
  }
  const local=respond(text);
  intelTrackBot(local);
