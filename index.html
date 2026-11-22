@@ -2,14 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Family AI 1.0 — семейный помощник</title>
-<meta name="theme-color" content="#101e19">
-<meta name="description" content="Family AI — семейный помощник: общение, рецепты, списки и планирование.">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Family AI 4.2.1 — Исправление контекста видео</title>
 <style>
 :root{--bg:#10151e;--panel:#1a2230;--bubble:#263344;--text:#f1f5fa;--muted:#9aaabd;--accent:#36c992;--border:#344052}body.light{--bg:#f3f6fa;--panel:#fff;--bubble:#e9eff5;--text:#15202d;--muted:#64748b;--border:#d7e0e8}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif}.app{width:100%;max-width:none;margin:0;height:100dvh;height:100svh;display:flex;flex-direction:column}header{display:flex;align-items:center;gap:12px;padding:14px 15px;background:var(--panel);border-bottom:1px solid var(--border)}.logo{width:43px;height:43px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:#083e2c;font-size:24px;font-weight:900}.head{flex:1}.head b{font-size:19px}.head small{display:block;color:var(--muted)}button{cursor:pointer;border:0}header button{background:var(--bubble);color:var(--text);border-radius:12px;padding:10px;font-size:18px}.chat{flex:1;overflow:auto;padding:18px max(12px,calc((100vw - 900px)/2));display:flex;flex-direction:column;gap:12px}.message{max-width:min(85%,720px);padding:12px 14px;border-radius:17px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}.bot{align-self:flex-start;background:var(--bubble);border-bottom-left-radius:5px}.user{align-self:flex-end;background:#198b69;color:white;border-bottom-right-radius:5px}.who{font-size:11px;opacity:.65;margin-bottom:5px}.empty{margin:auto;text-align:center;color:var(--muted);max-width:320px;line-height:1.6}.chips{display:flex;gap:7px;overflow:auto;padding:9px 12px}.chips button{flex-shrink:0;background:var(--bubble);color:var(--text);border-radius:20px;padding:8px 12px}.composer{display:flex;gap:8px;padding:12px;background:var(--panel);border-top:1px solid var(--border);padding-bottom:max(12px,env(safe-area-inset-bottom))}input{min-width:0;flex:1;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:13px;font-size:16px;outline:none}.send{background:var(--accent);color:#083e2c;border-radius:13px;padding:0 17px;font-size:22px}.hint{font-size:11px;text-align:center;color:var(--muted);background:var(--panel);padding:0 8px 8px}dialog{border:1px solid var(--border);border-radius:18px;background:var(--panel);color:var(--text);max-width:95%;width:420px;padding:20px}dialog::backdrop{background:#0009}dialog input{width:100%;margin:7px 0}dialog button{border-radius:10px;padding:10px 14px;margin:4px;background:var(--bubble);color:var(--text)}dialog .primary{background:var(--accent);color:#083e2c}h3{margin-top:0}p{line-height:1.5}
 
@@ -72,7 +65,7 @@ header .head{min-width:0;flex:auto!important;overflow:hidden}
 header .head b{display:block;font-size:15px!important;white-space:nowrap}
 header .head small{display:block;font-size:9px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 header button{min-width:0;width:35px;height:35px;max-width:35px!important;overflow:hidden;padding:0!important;font-size:17px!important;display:grid;place-items:center;border-radius:10px}
-#profileBtn{font-size:0!important}#profileBtn::first-letter{font-size:17px}
+#profileBtn{font-size:16px!important}
 .chat{width:100%;min-width:0}.composer{width:100%;min-width:0;gap:5px!important;padding:8px 7px!important}
 .composer #input{width:0!important;flex:1 1 0!important;min-width:0!important;padding:10px!important}
 #photoBtn,#voiceBtn{flex:0 0 36px!important;width:36px!important;height:36px!important}
@@ -87,7 +80,7 @@ header button{min-width:0;width:35px;height:35px;max-width:35px!important;overfl
 @media(prefers-reduced-motion:reduce){.ai-star{animation:none}}
 /* Сохраняем управление доступным на узком экране */
 header{grid-template-columns:32px minmax(0,1fr) repeat(6,30px)!important;gap:3px!important}
-header button{min-width:0!important;width:30px!important;max-width:30px!important}
+header button{min-width:0!important;width:30px!important;max-width:30px!important}#profileBtn{font-size:16px!important}
 header .head b{font-size:14px!important}
 header .head small{font-size:9px!important}
 @media(max-width:390px){header{grid-template-columns:29px minmax(0,1fr) repeat(6,28px)!important;gap:2px!important}header button{width:28px!important;max-width:28px!important}}
@@ -103,16 +96,84 @@ header .head small{font-size:9px!important}
 @media(max-width:420px){header{grid-template-columns:32px minmax(0,1fr) repeat(6,30px)!important}#speechToggle{display:none}}
 .cooking-card .cooking-progress{color:var(--accent);font-size:13px;font-weight:700}.cooking-card button:disabled{opacity:.45;cursor:default}
 .meal-options .widget-row{display:flex;flex-wrap:wrap}.meal-options .widget-row button{flex:1;min-width:110px}.meal-options>button{text-align:left}
+.icon-actions{gap:5px;align-items:center}.icon-actions button{display:grid;place-items:center;width:34px;height:34px;padding:5px;border:0;background:transparent;border-radius:11px;color:var(--text);opacity:.72;transition:background .15s,opacity .15s,transform .15s}.icon-actions button:active{transform:scale(.92)}.icon-actions button:hover,.icon-actions button.rated{opacity:1;background:var(--panel)}.icon-actions button.rated{color:var(--accent)}.icon-actions button:disabled{opacity:.3}
 </style>
 <style>
 .family-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}.family-tabs button{flex:1;min-width:95px}.family-tabs button.active{background:var(--accent);color:#083e2c}.family-panel{display:none}.family-panel.active{display:block}.family-field{width:100%;margin:6px 0 10px}.family-row{display:flex;gap:7px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)}.family-row span{flex:1;overflow-wrap:anywhere}.family-row button{margin:1px;padding:7px}.family-panel select,.family-panel textarea,.family-panel input{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:16px;width:100%}.family-panel textarea{min-height:70px}.family-panel .primary{background:var(--accent);color:#083e2c}.family-note{font-size:12px;color:var(--muted)}#familyDialog{max-height:90dvh;overflow:auto;width:min(95vw,530px)}
+ .video-results .video-result{padding:10px 0;border-bottom:1px solid var(--border);display:grid;gap:5px;overflow-wrap:anywhere}.video-results .source a{color:var(--text)}
+</style>
+<style id="titanium43">
+:root{--bg:#090b10;--panel:#171a22;--bubble:#242936;--text:#f7f8fd;--muted:#a3aabb;--accent:#b8c9ed;--border:#414958}
+body{background:radial-gradient(ellipse at 75% 0%,#343d50 0%,transparent 48%),linear-gradient(155deg,#11141d,#08090d 72%);background-attachment:fixed;color:var(--text)}
+body.light{--bg:#eef0f6;--panel:#f9faff;--bubble:#e7eaf2;--text:#1d2331;--muted:#677184;--accent:#627ba6;--border:#cbd1df;background:linear-gradient(145deg,#e1e6ef,#fafbff)}
+.app{position:relative;background:transparent}
+header{background:color-mix(in srgb,var(--panel) 80%,transparent)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid #aab7d322!important;box-shadow:0 8px 30px #0002;padding-top:max(9px,env(safe-area-inset-top))!important}
+header .logo{background:linear-gradient(135deg,#e6ebfa,#697994)!important;color:#101520!important;border-radius:12px!important;box-shadow:0 0 22px #a9b9dd50}
+header button,#voiceBtn,#photoBtn,#toolsBtn{background:linear-gradient(140deg,#ffffff18,#ffffff07)!important;color:var(--text)!important;border:1px solid #cbd5e127!important;border-radius:12px!important}
+.head small{color:var(--muted)!important}
+.chat{padding-top:22px;padding-bottom:15px}
+.message{border:1px solid #ffffff13;box-shadow:0 8px 24px #0002;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:21px}
+.message.bot{background:color-mix(in srgb,var(--bubble) 86%,transparent)}
+.message.user{background:linear-gradient(135deg,#647692,#38475e)!important;color:white}
+.chips{background:transparent;gap:9px;padding-top:8px;padding-bottom:8px}
+.chips button{background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid #d0dcf42a;border-radius:22px;color:var(--text);padding:10px 14px}
+.composer{background:color-mix(in srgb,var(--panel) 85%,transparent)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid #ffffff20!important}
+.composer input{background:#ffffff0c!important;border:1px solid #c8d4ee34!important;border-radius:24px!important;color:var(--text)!important}
+.send{background:linear-gradient(135deg,#e1e8fa,#8296ba)!important;color:#1b2436!important;box-shadow:0 2px 18px #a5b6d540}
+.hint{background:color-mix(in srgb,var(--panel) 85%,transparent)!important;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+dialog{background:color-mix(in srgb,var(--panel) 95%,#111);border:1px solid #bac7e044;box-shadow:0 24px 80px #0008;border-radius:25px}
+dialog button,.smart-widget button{border-radius:13px}
+dialog .primary,.smart-widget button{background:var(--accent);color:#111a2c}
+.smart-widget,.quiz-card{border-radius:22px;box-shadow:0 10px 30px #0002}
+#titaniumNav{display:flex;justify-content:space-around;gap:7px;margin:0 auto 4px;padding:7px;width:min(96%,490px);border-radius:25px;background:linear-gradient(140deg,#aebbd12b,#515b7522);border:1px solid #dbe3f33c;box-shadow:0 8px 32px #0004;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);flex-shrink:0}
+#titaniumNav button{flex:1;min-width:0;padding:8px 3px;border-radius:18px;background:transparent;color:var(--text);font-size:12px;display:grid;gap:3px;justify-items:center}
+#titaniumNav button span{font-size:19px}#titaniumNav button.active{background:#c6d4ee25}
+#titaniumWelcome{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,#303b50,#0b0d14 68%);color:#fff;transition:opacity .45s ease,visibility .45s}
+#titaniumWelcome.hide{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-content{text-align:center;max-width:360px;width:100%;display:grid;justify-items:center;gap:12px}
+.welcome-star-wrap{width:180px;height:180px;display:grid;place-items:center;position:relative;contain:layout paint}
+.welcome-star-wrap:before{content:"";position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle,#c9d8ff50,transparent 65%)}
+.welcome-star{position:relative;font-size:110px;line-height:1;color:#e5edff;text-shadow:0 0 24px #a9bbf5,0 0 65px #b1c2ff66;will-change:transform,opacity}
+.welcome-star.anim-appear{animation:starAppear 1.5s cubic-bezier(.2,.8,.2,1) both}
+.welcome-star.anim-spin{animation:starSpin 1.5s cubic-bezier(.2,.8,.2,1) both}
+.welcome-star.anim-pulse{animation:starPulse 1.5s ease-in-out both}
+.welcome-star.anim-drop{animation:starDrop 1.5s cubic-bezier(.2,.8,.2,1) both}
+.welcome-star.anim-shine{animation:starShine 1.5s ease-in-out both}
+.welcome-star.anim-sway{animation:starSway 1.5s ease-in-out both}
+@keyframes starAppear{from{opacity:0;transform:scale(.15) rotate(-70deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes starSpin{from{opacity:0;transform:rotate(-270deg) scale(.45)}to{opacity:1;transform:rotate(0) scale(1)}}
+@keyframes starPulse{0%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1.25)}75%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes starDrop{from{opacity:0;transform:translateY(-115px) rotate(30deg)}65%{opacity:1;transform:translateY(14px) rotate(-8deg)}to{transform:translateY(0)}}
+@keyframes starShine{0%{opacity:.1;transform:scale(.8);filter:brightness(.4)}60%{opacity:1;transform:scale(1.1);filter:brightness(1.9)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes starSway{0%{opacity:0;transform:rotate(-35deg) scale(.7)}50%{opacity:1;transform:rotate(16deg) scale(1.1)}100%{transform:rotate(0) scale(1)}}
+.welcome-kicker{font-size:11px;letter-spacing:3px;color:#9eacc7;font-weight:700}
+.welcome-title{font-size:clamp(25px,7vw,34px);letter-spacing:-.8px;font-weight:750}
+.welcome-sub{font-size:14px;color:#aeb9d0;line-height:1.5}
+.welcome-skip{margin-top:18px;border:1px solid #ffffff36;background:#ffffff15;color:#fff;border-radius:18px;padding:11px 23px}
+#historySearch43{width:100%;margin:8px 0 10px}
+.history-match43{display:block;color:var(--muted);font-size:11px;white-space:normal;padding:3px 6px}
+@media(prefers-reduced-motion:reduce){.welcome-star{animation:none!important}#titaniumWelcome{transition:none}}
+@media(max-height:570px){.welcome-star-wrap{height:115px}.welcome-star{font-size:85px}}
+</style>
+<style id="titanium431">
+.message{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 3px 12px #0002!important}.chips button,.message,.smart-widget{transition:transform .18s ease,background-color .18s ease}#titaniumNav,header,.composer{backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important}.welcome-star{filter:none!important;will-change:transform,opacity}#titaniumWelcome{background:linear-gradient(145deg,#222a3a,#090b10 70%)!important}.chat{overscroll-behavior:contain;scroll-behavior:auto!important} @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 4.3.2: приветствие в центре пустого чата */
+.titanium-empty{width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:20px 12px;color:var(--text);animation:emptyFade .55s ease-out both}
+.empty-star-wrap{width:140px;height:140px;display:grid;place-items:center;position:relative}
+.empty-star-wrap:before{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle,#a9bbf538,transparent 68%);pointer-events:none}
+.empty-star{display:block;font-size:95px;line-height:1;color:#e5edff;text-shadow:0 0 22px #a9bbf5,0 0 48px #b1c2ff55;animation:emptyStarFloat 4s ease-in-out infinite;will-change:transform}
+.empty-title{font-size:clamp(23px,6vw,30px);font-weight:750;letter-spacing:-.6px}
+.empty-sub{font-size:14px;line-height:1.6;color:var(--muted);max-width:315px}
+@keyframes emptyStarFloat{0%,100%{transform:translateY(0) rotate(-9deg) scale(.97)}50%{transform:translateY(-9px) rotate(9deg) scale(1.06)}}
+@keyframes emptyFade{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.empty-star,.titanium-empty{animation:none!important}}
 </style></head>
 <body>
-<div class="app"><header><div class="logo">F</div><div class="head"><b>Family AI</b><small>● Локальный помощник · версия 4.0 · диалоги · интернет</small></div><button id="profileBtn" title="Член семьи">👤 Гость</button><button id="historyBtn" title="История чатов">☰</button><button id="learnBtn" title="Научить ответу">＋</button><button id="themeBtn" title="Тема">☼</button><button id="toolsBtn" title="Инструменты">▦</button><button id="settingsBtn" title="Настройки">⚙</button></header>
+<div class="app"><header><div class="logo">F</div><div class="head"><b>Family AI</b><small>● Локальный помощник · версия 4.2.1 · диалоги · интернет</small></div><button id="profileBtn" title="Член семьи">👤</button><button id="historyBtn" title="История чатов">☰</button><button id="learnBtn" title="Научить ответу">＋</button><button id="themeBtn" title="Тема">☼</button><button id="toolsBtn" title="Инструменты">▦</button><button id="settingsBtn" title="Настройки">⚙</button></header>
 <main class="chat" id="chat" aria-live="polite"></main>
-<div class="chips"><button data-prompt="Что приготовить на завтрак?">🥣 Завтрак</button><button data-prompt="Что приготовить на обед?">🍲 Обед</button><button data-prompt="Что приготовить на ужин?">🍝 Ужин</button><button id="webMode" title="Переключить интернет-поиск">🌐 Интернет: ВКЛ</button><button data-prompt="Привет">Привет 👋</button><button data-prompt="Предложи тему">💬 Темы</button><button data-prompt="25*(8+2)">🧮 Пример</button><button data-prompt="Мои дела">📝 Дела</button><button data-prompt="Начни режим репетитор">📚 Репетитор</button><button data-prompt="Помощь">❔ Команды</button><button data-prompt="Кто такой Пушкин?">📚 Пушкин</button></div>
 <div id="photoDraft" class="photo-draft"><img id="photoThumb" alt="Выбранная фотография"><span>📷 Фото готово к отправке</span><button id="removePhoto" type="button">Убрать</button></div>
-<form class="composer" id="form"><input id="input" placeholder="Напиши сообщение..." autocomplete="off" maxlength="1000" aria-label="Сообщение"><button id="photoBtn" type="button" title="Прикрепить фотографию" aria-label="Прикрепить фотографию">＋</button><input type="file" id="photoInput" accept="image/*"><button id="voiceBtn" type="button" title="Продиктовать сообщение" aria-label="Продиктовать сообщение">🎙</button><button id="stopBtn" type="button">■ Стоп</button><button class="send" type="submit" aria-label="Отправить">➤</button></form><div class="hint">Анимация ответа · плавная прокрутка · фото распознаётся локально после загрузки библиотеки.</div></div>
+<form class="composer" id="form"><input id="input" placeholder="Напиши сообщение..." autocomplete="off" maxlength="1000" aria-label="Сообщение"><button id="photoBtn" type="button" title="Прикрепить фотографию" aria-label="Прикрепить фотографию">＋</button><input type="file" id="photoInput" accept="image/*"><button id="voiceBtn" type="button" title="Продиктовать сообщение" aria-label="Продиктовать сообщение">🎙</button><button id="stopBtn" type="button">■ Стоп</button><button class="send" type="submit" aria-label="Отправить">➤</button></form><div class="hint">Smart Memory · переписки и воспоминания сохраняются на этом устройстве.</div></div>
 <dialog id="profileDialog"><h3>👨‍👩‍👧‍👦 Для кого чат?</h3>
 <p>Каждый член семьи может иметь свои интересы и отдельную историю чатов. Данные хранятся только в этом браузере.</p>
 <label for="profileSelect">Выбери пользователя</label><select id="profileSelect"></select>
@@ -125,7 +186,7 @@ header .head small{font-size:9px!important}
 <dialog id="toolsDialog"><h3>🧰 Инструменты Family AI</h3><div class="toolgrid"><button id="tutorTool">📚 Репетитор</button><button id="tasksTool">📝 Мои дела</button><button id="memoryTool">🧠 Что я помню?</button><button id="ocrTool">📷 Прочитать фото</button><button id="quizTool">🧩 Тесты</button><button id="weatherTool">🌤️ Погода</button><button id="familyTool">🏡 Семейный центр</button><button id="widgetTool">🧩 Виджеты</button></div><p id="ocrStatus">Распознавание текста загружается из интернета при первом использовании. Фотографии не отправляются на сервер приложения.</p><button id="closeTools">Закрыть</button></dialog>
 <dialog id="widgetMenu"><h3>🧩 Выбери виджет</h3><div class="widget-menu"><button data-widget="calculator">🧮 Калькулятор</button><button data-widget="timer">⏱️ Таймер</button><button data-widget="converter">📏 Конвертер</button><button data-widget="harvest">🌱 Урожай</button></div><button id="closeWidgetMenu">Закрыть</button></dialog>
 <dialog id="tasksDialog"><h3>📝 Личные дела</h3><p>Список отдельный для каждого профиля и хранится на этом устройстве.</p><input id="taskText" maxlength="180" placeholder="Например, повторить историю"><button class="primary" id="addTask">Добавить</button><div id="tasksList"></div><button id="closeTasks">Закрыть</button></dialog>
-<dialog id="settingsDialog"><h3>Настройки</h3><p>Переписка, фото, списки дел и изученные ответы хранятся локально в браузере. Для распознавания текста с фотографий загружается Tesseract.js с CDN; само фото не отправляется сервису распознавания. Распознавание может ошибаться. Интернет-запросы отправляются Википедии; Google открывается только по нажатию ссылки. При очистке данных сайта они могут исчезнуть.</p><button id="exportBtn">Экспорт переписки</button><button id="clearBtn">Очистить переписку</button><button id="clearLearnBtn">Очистить изученные ответы</button><button id="speechToggle" type="button" aria-pressed="false">🔊 Озвучивание ответов: выкл</button><button id="autoSearchToggle" type="button" aria-pressed="false">🌐 Автопоиск для вопросов: выкл</button><button id="closeSettings">Закрыть</button></dialog>
+<dialog id="settingsDialog"><h3>Настройки</h3><p>Переписка, фото, списки дел и изученные ответы хранятся локально в браузере. Для распознавания текста с фотографий загружается Tesseract.js с CDN; само фото не отправляется сервису распознавания. Распознавание может ошибаться. Интернет-запросы отправляются Википедии; Google открывается только по нажатию ссылки. При очистке данных сайта они могут исчезнуть.</p><button id="webMode" type="button">🌐 Интернет: ВКЛ</button><button id="exportBtn">Экспорт переписки</button><button id="clearBtn">Очистить переписку</button><button id="clearLearnBtn">Очистить изученные ответы</button><button id="speechToggle" type="button" aria-pressed="false">🔊 Озвучивание ответов: выкл</button><button id="autoSearchToggle" type="button" aria-pressed="false">🌐 Автопоиск для вопросов: выкл</button><button id="closeSettings">Закрыть</button></dialog>
 <dialog id="familyDialog"><h3>🏡 Семейный центр</h3><p class="family-note">Данные хранятся в этом браузере. Личные записи видны только в выбранном профиле; общие дела — всем пользователям устройства.</p>
 <div class="family-tabs"><button type="button" data-ft="reminders" class="active">🔔 Напоминания</button><button type="button" data-ft="shopping">🛒 Покупки</button><button type="button" data-ft="recipes">🍲 Рецепты</button><button type="button" data-ft="calendar">📅 План</button></div>
 <section class="family-panel active" data-fp="reminders"><h4>Мои напоминания</h4><input id="reminderText" class="family-field" maxlength="180" placeholder="Что напомнить?"><label>Дата и время <input id="reminderWhen" class="family-field" type="datetime-local"></label><button class="primary" id="reminderAdd">Добавить напоминание</button><div id="reminderList"></div><p class="family-note">Напоминания проверяются, пока страница открыта. После закрытия браузера системные уведомления не гарантируются.</p></section>
@@ -190,7 +251,7 @@ if(!Array.isArray(profiles)||!profiles.length)profiles=[{id:'default',name:'Ва
 let activeProfileId=load(ACTIVE_PROFILE,'default');
 if(!profiles.some(p=>p.id===activeProfileId))activeProfileId=profiles[0].id;
 const currentProfile=()=>profiles.find(p=>p.id===activeProfileId)||profiles[0];
-function saveProfiles(){localStorage.setItem(PROFILES,JSON.stringify(profiles));localStorage.setItem(ACTIVE_PROFILE,JSON.stringify(activeProfileId));$('profileBtn').textContent='👤 '+currentProfile().name;}
+function saveProfiles(){localStorage.setItem(PROFILES,JSON.stringify(profiles));localStorage.setItem(ACTIVE_PROFILE,JSON.stringify(activeProfileId));$('profileBtn').textContent='👤';$('profileBtn').title='Профиль: '+currentProfile().name;}
 let chatSessions=load(CHATS,[]);
 if(!Array.isArray(chatSessions))chatSessions=[];
 // Перенос старой переписки в историю при первом обновлении.
@@ -239,12 +300,12 @@ function shortSummary(raw){
  for(const sentence of sentences){
   const part=sentence.trim();
   if(!part)continue;
-  if(result.length && result.join(' ').length+part.length>330)break;
+  if(result.length && result.join(' ').length+part.length>210)break;
   result.push(part);
-  if(result.length>=3 || result.join(' ').length>=220)break;
+  if(result.length>=2 || result.join(' ').length>=170)break;
  }
  let summary=result.join(' ').trim();
- if(!summary)summary=clean.slice(0,330).trim();
+ if(!summary)summary=clean.slice(0,210).trim();
  return summary;
 }
 async function internetAnswer(question,signal){
@@ -256,7 +317,42 @@ async function internetAnswer(question,signal){
  const page=data.query?.pages?.[0];
  if(!page||page.missing)return {text:'По запросу «'+term+'» статья не найдена. Попробуй другой запрос.',google:term};
  const description=(page.extract||'').trim();
- return {text:'🌐 '+page.title+'\n\n'+shortSummary(description),url:page.fullurl||'https://ru.wikipedia.org/wiki/'+encodeURIComponent(page.title.replace(/ /g,'_')),google:term};
+ return {text:'🌐 Коротко: '+page.title+'\n\n'+shortSummary(description),url:page.fullurl||'https://ru.wikipedia.org/wiki/'+encodeURIComponent(page.title.replace(/ /g,'_')),google:term};
+}
+// Family AI 4.2: поиск настоящих видеозаписей в Wikimedia Commons.
+function videoRequest(raw){
+ const s=normalize(raw);
+ return /(?:найди|поищи|покажи|ищи|поиск|хочу посмотреть|подбери|найти|посмотреть).*?(?:видео|видеоролик|ролик|видеозапис|ютуб|youtube)|(?:видео|ролики)\s+(?:про|о|об|с|на тему)/i.test(s);
+}
+function videoTerm(raw){
+ return raw.replace(/(?:найди|поищи|покажи|ищи|поиск|хочу посмотреть|подбери|найти|посмотреть)/gi,' ')
+ .replace(/(?:видео|видеоролики?|ролики?|видеозаписи?|ютуб|youtube)/gi,' ')
+ .replace(/\b(?:про|об|на тему|пожалуйста|мне|в интернете)\b/gi,' ')
+ .replace(/\s+/g,' ').trim().slice(0,100);
+}
+async function videoAnswer(term,signal){
+ const api='https://commons.wikimedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&generator=search&gsrnamespace=6&gsrsearch='+encodeURIComponent('filetype:video '+term)+'&gsrlimit=8&prop=imageinfo&iiprop=url|mime';
+ const response=await fetch(api,{signal});if(!response.ok)throw Error('HTTP '+response.status);
+ const data=await response.json();
+ const results=(data.query?.pages||[]).filter(p=>p.imageinfo?.[0]?.mime?.startsWith('video/')).slice(0,5).map(p=>({title:p.title.replace(/^File:/,'').replace(/\.[^.]+$/,'').replace(/_/g,' '),url:p.imageinfo[0].descriptionurl||'https://commons.wikimedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_')),file:p.imageinfo[0].url}));
+ return results;
+}
+function showVideoResults(term,results){
+ const wrap=document.createElement('div');wrap.className='smart-widget video-results';
+ const title=document.createElement('h3');title.textContent='🎬 Видео: '+term;wrap.append(title);
+ const note=document.createElement('div');note.className='photo-note';note.textContent=results.length?'Реальные видеозаписи из Wikimedia Commons.':'На Wikimedia Commons подходящих видео не найдено.';wrap.append(note);
+ for(const v of results){
+  const item=document.createElement('div');item.className='video-result';
+  const label=document.createElement('strong');label.textContent=v.title;item.append(label);
+  const links=document.createElement('div');links.className='source';
+  for(const [name,url] of [['▶ Смотреть',v.url],['🎞 Открыть файл',v.file]]){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name;links.append(a)}
+  item.append(links);wrap.append(item);
+ }
+ const searches=document.createElement('div');searches.className='source';
+ for(const [name,url] of [['▶ Поиск на YouTube','https://www.youtube.com/results?search_query='+encodeURIComponent(term)],['▶ Поиск на RuTube','https://rutube.ru/search/?query='+encodeURIComponent(term)]]){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=name;searches.append(a)}
+ wrap.append(searches);
+ const again=document.createElement('button');again.textContent='🔄 Найти ещё';again.onclick=()=>send('Найди видео про '+term);wrap.append(again);
+ chat.append(wrap);chat.scrollTop=chat.scrollHeight;
 }
 // Family AI 2.6: погода из Open-Meteo, четыре города по умолчанию.
 const WEATHER_CITIES=[
@@ -280,7 +376,7 @@ async function weatherAnswer(raw,signal){const cities=weatherTargets(raw);const 
 function appendLinks(element,info){
  const links=document.createElement('div');links.className='source';
  if(info.url){const a=document.createElement('a');a.href=info.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='📖 Источник';links.append(a)}
- const g=document.createElement('a');g.href='https://www.google.com/search?q='+encodeURIComponent(info.google||'');g.target='_blank';g.rel='noopener noreferrer';g.textContent='🔎 Искать в Google';links.append(g);
+ const g=document.createElement('a');g.href='https://www.google.com/search?q='+encodeURIComponent(info.google||'');g.target='_blank';g.rel='noopener noreferrer';g.textContent='🔎 Проверить в Google';links.append(g);
  element.append(links);
 }
 
@@ -303,7 +399,7 @@ $('photoInput').onchange=async()=>{
 function persist(){const c=currentSession();if(!c)return;c.messages=messages.slice(-250);if(c.title==='Новый чат'){const first=messages.find(m=>m.role==='user');if(first)c.title=first.text.slice(0,42)}saveSessions()}
 function add(role,text,save=true,photo=null){const m={role,text:String(text),time:Date.now()};if(photo)m.photo=photo;if(save){messages.push(m);messages=messages.slice(-250);persist()}renderMessage(m)}
 function renderMessage(m){const div=document.createElement('div');div.className='message '+(m.role==='user'?'user':'bot');const who=document.createElement('div');who.className='who';who.textContent=m.role==='user'?'Ты':'Family AI';const body=document.createElement('div');body.textContent=m.text;div.append(who,body);if(m.role==='bot')attachQuickActions(div,m.text);if(m.photo){const img=document.createElement('img');img.className='photo-preview';img.src=m.photo;img.alt='Прикреплённая фотография';div.append(img)}chat.append(div)}
-function renderAll(){chat.replaceChildren();if(!messages.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Привет! Я Family AI 🤖\nРасскажи, что тебе интересно, или спроси «Чем займёмся?».\nКнопка ＋ вверху позволяет научить меня ответам, а ＋ рядом с полем ввода — приложить фото.';chat.append(empty)}else messages.forEach(renderMessage)}
+function renderAll(){chat.replaceChildren();if(!messages.length){const empty=document.createElement('div');empty.className='empty titanium-empty';empty.innerHTML='<div class="empty-star-wrap"><span class="empty-star" aria-hidden="true">✦</span></div><div class="empty-title">С чего начнём?</div><div class="empty-sub">Я Family AI. Задай вопрос, поделись идеей или просто поздоровайся.</div>';chat.append(empty)}else messages.forEach(renderMessage)}
 const normalize=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[!?.,]+$/g,'').replace(/\s+/g,' ').trim();
 const knowledge=[
 {keys:['лиаз 5292','лиаз-5292','лиаз'],answer:'ЛиАЗ-5292 — семейство российских низкопольных городских автобусов большого класса. У разных модификаций отличаются двигатели, оснащение и другие характеристики.'},
@@ -314,7 +410,7 @@ const knowledge=[
 {keys:['волгабас','volgabus'],answer:'Volgabus — российский производитель автобусов. Можем поговорить о моделях, салонах и маршрутных табло.'},
 {keys:['маршрут','автобус'],answer:'🚌 Могу рассказать о маршрутах и моделях автобусов. Что именно интересно?'},
 {keys:['математик'],answer:'Я умею считать выражения с +, −, ×, ÷ и скобками. Например: (12+8)/4. Для дробей напиши пример в виде 1/2+1/3.'},
-{keys:['кто ты','как тебя зовут'],answer:'Я Family AI 3.9 — локальный чат-бот, работающий по правилам без подключения к нейросети.'},
+{keys:['кто ты','как тебя зовут'],answer:'Я Family AI 4.3.1 — семейный помощник с локальными ответами, тестами и поиском по открытым источникам. Для полноценной нейросети нужен отдельный сервис.'},
 {keys:['что ты умеешь','помощь','команды'],answer:'Мои возможности:\n• простые вычисления: 12*(3+4), 1/2+1/3\n• тесты с выбором ответов\n• приветствия и общение по правилам\n• сохранение переписки\n• обучение: нажми ＋ и введи вопрос и ответ\n• смена темы и экспорт переписки\nЯ не подключён к настоящей ИИ-модели.'},
 {keys:['спасибо'],answer:'Пожалуйста! 😊'},
 {keys:['как дела'],answer:'Всё хорошо! 😊 Как проходит твой день?'},
@@ -431,7 +527,7 @@ function learnedSimilarReply(raw){
  return null;
 }
 // Темы для свободного общения. Игровые режимы удалены.
-const topics=['Книги и любимые истории 📚','Путешествия и интересные города 🌍','Кулинария и любимые блюда 🍲','Животные и природа 🐾','Фильмы и мультфильмы 🎬','Планы на выходные 🌿','Необычные вопросы и загадки 🧩'];
+const topics=['Книги и любимые истории 📚','Путешествия и интересные города 🌍','Кулинария и любимые блюда 🍲','Животные и природа 🐾','Фильмы и мультфильмы 🎬','Планы на выходные 🌿','Необычные вопросы и загадки 🧩','История и древние цивилизации 🏛️','Космос и планеты 🪐','Компьютеры и программирование 💻','Школьные предметы 📘','Музыка и инструменты 🎶','Спорт и тренировки 🏅','Города и транспорт 🚌','Научные открытия 🔬','Творческие проекты 🎨','Изобретения и техника ⚙️','Экология и климат 🌿','Языки мира 🗣️','Праздники и традиции 🎉','Моря и океаны 🌊','Профессии будущего 🚀'];
 // Разные формулировки для одинакового смысла — без изменения фактов.
 const replyVariants={
  yes:['Да! 😊','Ага!','Совершенно верно!','Именно так!','Да, это так.','Конечно!','Верно! 💚','Да-да!','Точно!','Ты прав(а)!','Да, угадал(а)!','Подтверждаю!','Да, всё сходится.','Именно! 😄','Правильно!'],
@@ -448,15 +544,41 @@ const quizSets={
  'Общие знания':[{q:'Какая планета ближе всего к Солнцу?',a:['Меркурий','Венера','Земля'],correct:0},{q:'Сколько минут в одном часе?',a:['50','60','100'],correct:1},{q:'Какой океан самый большой?',a:['Атлантический','Индийский','Тихий'],correct:2},{q:'Что изучает ботаника?',a:['Растения','Звёзды','Камни'],correct:0},{q:'Сколько сторон у шестиугольника?',a:['5','6','8'],correct:1}],
  'Математика':[{q:'Сколько будет 9 × 7?',a:['63','56','72'],correct:0},{q:'Сколько будет 144 ÷ 12?',a:['11','12','14'],correct:1},{q:'Чему равна половина от 50?',a:['20','30','25'],correct:2},{q:'Сколько будет 18 + 27?',a:['45','35','46'],correct:0},{q:'Сколько будет 6²?',a:['12','36','18'],correct:1}],
  'Природа':[{q:'Какое животное относится к млекопитающим?',a:['Дельфин','Акула','Осьминог'],correct:0},{q:'Что поглощают растения при фотосинтезе?',a:['Кислород','Углекислый газ','Азот'],correct:1},{q:'Сколько ног у паука?',a:['6','10','8'],correct:2},{q:'Какая часть растения обычно поглощает воду из почвы?',a:['Корень','Цветок','Плод'],correct:0},{q:'Как называется переход воды в пар?',a:['Замерзание','Испарение','Конденсация'],correct:1}]};
+// Family AI 4.3.1: расширенные предметы + генерация неповторяющихся арифметических задач.
+Object.assign(quizSets,{
+ 'Русский язык':[
+ {q:'Какое слово является существительным?',a:['Бежать','Красота','Быстро'],correct:1},{q:'В каком слове есть приставка?',a:['Подбежать','Берёза','Молоко'],correct:0},{q:'Какое слово является глаголом?',a:['Синий','Писать','Дерево'],correct:1},{q:'Какой знак завершает вопросительное предложение?',a:['!','.', '?'],correct:2},{q:'Какое слово является прилагательным?',a:['Смелый','Смелость','Смело'],correct:0}],
+ 'Английский язык':[
+ {q:'Как перевести «apple»?',a:['Яблоко','Груша','Апельсин'],correct:0},{q:'Выбери форму: She ___ a student.',a:['am','is','are'],correct:1},{q:'Как сказать «вчера»?',a:['Tomorrow','Yesterday','Today'],correct:1},{q:'Выбери модальный глагол: You ___ be careful.',a:['should','has','does'],correct:0},{q:'Как перевести «whose»?',a:['Который','Чей','Где'],correct:1}],
+ 'История':[
+ {q:'В каком году произошло Крещение Руси?',a:['988','1240','1380'],correct:0},{q:'Кто был первым российским императором?',a:['Иван IV','Пётр I','Александр I'],correct:1},{q:'В каком году состоялась битва при Гастингсе?',a:['1066','1215','1492'],correct:0},{q:'Как называлась столица Византийской империи?',a:['Рим','Афины','Константинополь'],correct:2},{q:'Что такое летопись?',a:['Запись событий по годам','Морская карта','Вид оружия'],correct:0}],
+ 'География':[
+ {q:'Какой материк самый большой?',a:['Африка','Евразия','Австралия'],correct:1},{q:'Столица Франции?',a:['Париж','Лион','Марсель'],correct:0},{q:'Как называется линия 0° широты?',a:['Меридиан','Экватор','Тропик'],correct:1},{q:'Какая река протекает через Египет?',a:['Амазонка','Нил','Дунай'],correct:1},{q:'Что показывает компас?',a:['Направление','Температуру','Давление'],correct:0}],
+ 'Биология':[
+ {q:'Какой орган перекачивает кровь?',a:['Сердце','Лёгкие','Печень'],correct:0},{q:'Какая клеточная структура хранит наследственную информацию у эукариот?',a:['Ядро','Рибосома','Клеточная стенка'],correct:0},{q:'Чем растения поглощают воду из почвы?',a:['Корнями','Листьями','Цветками'],correct:0},{q:'Как называют животных, питающихся растениями?',a:['Хищники','Растительноядные','Паразиты'],correct:1},{q:'Какая система обеспечивает дыхание?',a:['Пищеварительная','Дыхательная','Нервная'],correct:1}],
+ 'Физика':[
+ {q:'Единица силы в СИ?',a:['Ньютон','Джоуль','Ватт'],correct:0},{q:'Что измеряют термометром?',a:['Массу','Температуру','Длину'],correct:1},{q:'Что притягивает предметы к Земле?',a:['Гравитация','Звук','Свет'],correct:0},{q:'Какой прибор измеряет электрический ток?',a:['Амперметр','Барометр','Линейка'],correct:0},{q:'Что быстрее в вакууме?',a:['Свет','Звук','Одинаково'],correct:0}],
+ 'Информатика':[
+ {q:'Что означает HTML?',a:['Язык разметки гипертекста','Язык баз данных','Формат аудио'],correct:0},{q:'Какой символ часто завершает инструкцию JavaScript?',a:[';','@','#'],correct:0},{q:'Как называется набор последовательных действий?',a:['Алгоритм','Пиксель','Архив'],correct:0},{q:'Что такое браузер?',a:['Программа для веб-страниц','Антивирус','Принтер'],correct:0},{q:'Что такое CSS?',a:['Язык оформления веб-страниц','Тип процессора','Формат видео'],correct:0}],
+ 'Литература':[
+ {q:'Кто написал «Капитанскую дочку»?',a:['Пушкин','Гоголь','Чехов'],correct:0},{q:'Что такое рифма?',a:['Созвучие окончаний','Название главы','Вид прозы'],correct:0},{q:'Кто написал «Муму»?',a:['Тургенев','Толстой','Лермонтов'],correct:0},{q:'Как называют действующее лицо произведения?',a:['Герой','Редактор','Издатель'],correct:0},{q:'Что такое басня?',a:['Краткое поучительное произведение','Справочник','Летопись'],correct:0}],
+ 'Астрономия':[
+ {q:'Какая звезда ближе всего к Земле?',a:['Сириус','Солнце','Полярная'],correct:1},{q:'Как называется спутник Земли?',a:['Луна','Фобос','Титан'],correct:0},{q:'Какая планета известна своими кольцами?',a:['Сатурн','Марс','Меркурий'],correct:0},{q:'Сколько планет в Солнечной системе?',a:['7','8','9'],correct:1},{q:'Как называется наша галактика?',a:['Андромеда','Млечный Путь','Треугольник'],correct:1}]
+});
+const quizGenerators={
+ 'Математика':()=>{const a=5+Math.floor(Math.random()*90),b=2+Math.floor(Math.random()*40),op=Math.floor(Math.random()*3);const answer=op===0?a+b:op===1?a*b:a-b;const q=op===0?`${a} + ${b} = ?`:op===1?`${a} × ${b} = ?`:`${a} − ${b} = ?`;const variants=[answer,answer+1+Math.floor(Math.random()*7),answer-1-Math.floor(Math.random()*7)];const correct=Math.floor(Math.random()*3);const arr=[];for(let i=0;i<3;i++)arr.push(String(variants[(i-correct+3)%3]));return {q,a:arr,correct}},
+ 'Английский язык':()=>{const words=[['cat','кот'],['dog','собака'],['house','дом'],['water','вода'],['book','книга'],['school','школа'],['sun','солнце'],['moon','луна'],['tree','дерево'],['river','река'],['friend','друг'],['window','окно'],['green','зелёный'],['winter','зима'],['summer','лето']];const i=Math.floor(Math.random()*words.length);const options=[words[i][1],words[(i+3)%words.length][1],words[(i+7)%words.length][1]];const offset=Math.floor(Math.random()*3);return {q:`Как переводится «${words[i][0]}»?`,a:options.map((_,k)=>options[(k-offset+3)%3]),correct:offset}}
+};
+function buildQuiz(topic){const bank=quizSets[topic]||[];const shuffled=bank.slice().sort(()=>Math.random()-.5);const generated=quizGenerators[topic]?Array.from({length:15},()=>quizGenerators[topic]()):[];return [...shuffled,...generated].sort(()=>Math.random()-.5)}
 let quizState=null;
 function showQuizChoices(){
  const card=document.createElement('div');card.className='quiz-card';chat.append(card);
  const topicsTitle=document.createElement('b');topicsTitle.textContent='🧩 Выбери тему теста';card.append(topicsTitle);
- Object.keys(quizSets).forEach(topic=>{const b=document.createElement('button');b.textContent=topic;b.onclick=()=>{card.remove();quizState={profile:activeProfileId,topic,step:0,score:0};showQuizQuestion()};card.append(b)});
+ Object.keys(quizSets).forEach(topic=>{const b=document.createElement('button');b.textContent=topic;b.onclick=()=>{card.remove();quizState={profile:activeProfileId,topic,step:0,score:0,questions:buildQuiz(topic)};showQuizQuestion()};card.append(b)});
 }
 function showQuizQuestion(){
  if(!quizState||quizState.profile!==activeProfileId)return;
- const state=quizState,questions=quizSets[state.topic];
+ const state=quizState,questions=state.questions;
  if(state.step>=questions.length){const result='🏆 Тест «'+state.topic+'» завершён! Результат: '+state.score+' из '+questions.length+'.';quizState=null;animatedAnswer(result);return}
  const item=questions[state.step],card=document.createElement('div');card.className='quiz-card';chat.append(card);
  const header=document.createElement('small');header.textContent='🧩 '+state.topic+' · Вопрос '+(state.step+1)+' из '+questions.length;
@@ -834,7 +956,68 @@ function socialReply40(raw){
  return null;
 }
 
+// 4.2: отдельная управляемая память для каждого профиля.
+const MEMORY42_KEY='family-ai-42-memories';
+let memory42=load(MEMORY42_KEY,{});
+function memory42Items(){return memory42[activeProfileId]||(memory42[activeProfileId]=[])}
+function memory42Save(){try{localStorage.setItem(MEMORY42_KEY,JSON.stringify(memory42))}catch(e){console.warn('Память не сохранена',e)}}
+function memory42Reply(raw){
+ const s=normalize(raw);
+ if(/^(?:моя память|покажи память|что ты запомнил|что ты запомнила|список воспоминаний)$/.test(s)){
+  const a=memory42Items();return a.length?'🧠 Вот что я запомнил:\n'+a.map((x,i)=>(i+1)+'. '+x.text).join('\n')+'\n\nЧтобы удалить запись, напиши «Забудь 2» или открой 🧠 Память в инструментах.':'🧠 Пока ничего не сохранено. Напиши «Запомни: мне нравится рисовать».';
+ }
+ const del=s.match(/^(?:забудь|удали из памяти|удали воспоминание)\s+(\d+)$/);
+ if(del){const a=memory42Items(),i=Number(del[1])-1;if(i<0||i>=a.length)return 'Не нашёл запись с таким номером. Напиши «Покажи память».';const x=a.splice(i,1)[0];memory42Save();return 'Удалил из памяти: «'+x.text+'».'}
+ const match=raw.match(/^\s*(?:запомни(?:,? пожалуйста)?|помни|сохрани в память)\s*[:,-]?\s*(.+)$/i);
+ if(match){const value=match[1].trim().slice(0,180);if(value.length<3)return 'Что именно запомнить?';const a=memory42Items();if(!a.some(x=>normalize(x.text)===normalize(value))){a.push({text:value,time:Date.now()});if(a.length>80)a.shift();memory42Save()}return '🧠 Запомнил: «'+value+'». Можно удалить через «Покажи память».'}
+ return null;
+}
+function memory42Dialog(){
+ let d=document.getElementById('memory42Dialog');if(!d){d=document.createElement('dialog');d.id='memory42Dialog';d.innerHTML='<h3>🧠 Моя память</h3><p>Записи сохраняются только в этом браузере, отдельно для каждого профиля.</p><div id="memory42List"></div><button id="memory42Close">Закрыть</button>';document.body.append(d);d.querySelector('#memory42Close').onclick=()=>d.close()}
+ const list=d.querySelector('#memory42List');list.replaceChildren();const a=memory42Items();a.forEach((x,i)=>{const row=document.createElement('div');row.className='family-row';const span=document.createElement('span');span.textContent=(i+1)+'. '+x.text;const del=document.createElement('button');del.textContent='Удалить';del.onclick=()=>{a.splice(i,1);memory42Save();memory42Dialog()};row.append(span,del);list.append(row)});if(!a.length)list.textContent='Пока записей нет.';if(!d.open)d.showModal();
+}
+// 4.2: контекст нескольких последних реплик, не смешивая разные чаты.
+const context42={};
+function isContextMeta42(raw){return /^(?:о чем мы говорили|что мы обсуждали|какая была тема|а (?:еще|ещё) раньше|а до этого|что было до этого|еще раньше|ещё раньше|предложи тему|о чем поговорим|давай поговорим|подробнее|расскажи еще|расскажи подробнее|а почему|а как|да|нет|ага|угу|хорошо|окей|не знаю|покажи память|моя память|что ты запомнил|запомни\b|забудь\b)/.test(normalize(raw))}
+function topics42(){
+ const previous=messages.filter(m=>m.role==='user'&&!isContextMeta42(m.text)&&normalize(m.text).length>=5);
+ const result=[];
+ for(let i=previous.length-1;i>=0;i--){const t=previous[i].text.trim().slice(0,120);if(!result.some(x=>normalize(x)===normalize(t)))result.push(t);if(result.length>=12)break}
+ return result;
+}
+function state42(){return context42[activeChatId]||(context42[activeChatId]={topic:'',historyIndex:0,question:'',lastResponse:''})}
+function track42(raw){const c=state42();if(!isContextMeta42(raw)&&normalize(raw).length>=5){c.topic=raw.slice(0,120);c.historyIndex=0}}
+function history42(older=false){
+ const c=state42(),topics=topics42();
+ if(!topics.length)return 'В этом чате пока нет предыдущих тем для воспоминания.';
+ if(older)c.historyIndex=Math.min(c.historyIndex+1,topics.length);
+ if(c.historyIndex>=topics.length)return 'Более ранних тем в этом чате пока нет.';
+ const topic=topics[c.historyIndex];c.topic=topic;
+ return (older?'Раньше мы обсуждали: ':'Недавно мы обсуждали: ')+'«'+topic+'».';
+}
+const dialog42Variants={
+ yes:['Хорошо, продолжим. Что именно тебе интересно?','Договорились! Можем разобрать это подробнее.','Отлично. Продолжим с того места, где остановились.'],
+ no:['Хорошо, не будем. Можем выбрать другую тему.','Понял. Тогда сменим направление.','Без проблем. О чём поговорим вместо этого?'],
+ unknown:['Можем выбрать вместе. Хочешь пару идей?','Необязательно решать сразу. Могу предложить варианты.','Тогда предложу несколько тем на выбор.'],
+ follow:['Давай уточним: тебя интересуют причины, примеры или подробности?','Могу продолжить эту тему. Что разобрать подробнее?','Хочешь короткое объяснение или более подробное?']};
+const last42={};
+function pick42(kind){const arr=dialog42Variants[kind];const previous=last42[activeChatId+kind]??-1;let idx=Math.floor(Math.random()*arr.length);if(idx===previous)idx=(idx+1)%arr.length;last42[activeChatId+kind]=idx;return arr[idx]}
+function context42Reply(raw){const s=normalize(raw),c=state42();
+ if(/^(?:да|ага|угу|конечно|давай|хорошо|окей)$/.test(s))return pick42('yes')+(c.topic?' Мы говорили о «'+c.topic+'».':'');
+ if(/^(?:нет|неа|не хочу|не надо|не сейчас)$/.test(s))return pick42('no');
+ if(/^(?:не знаю|незнаю|без понятия)$/.test(s))return pick42('unknown');
+ if(/^(?:а почему|почему именно|а как|а еще|а еще что|расскажи еще|подробнее)$/.test(s))return c.topic?'Мы обсуждали «'+c.topic+'». '+pick42('follow'):'Напомни, о чём ты хочешь узнать подробнее?';
+ if(/^(?:о чем мы говорили|что мы обсуждали|какая была тема)$/.test(s))return history42(false);
+ if(/^(?:а (?:еще|ещё) раньше|а до этого|что было до этого|еще раньше|ещё раньше)$/.test(s))return history42(true);
+ return null;
+}
+function initiative42Reply(raw){const s=normalize(raw);if(!/^(?:предложи тему|о чем поговорим|давай поговорим|предложи что нибудь|скучно|чем займемся|чем займемся сегодня)$/.test(s))return null;
+ const interests=currentProfile().interests.split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean);const mem=memory42Items().map(x=>x.text);const themes=[...interests,...mem.slice(-3)];const c=state42();if(c.topic)themes.push(c.topic);const options=[...new Set(themes)].slice(0,3);return '✨ Давай выберем тему!\n'+(options.length?options.map((x,i)=>(i+1)+'. '+x).join('\n')+'\n':'')+'Можно также обсудить книги, технологии или придумать небольшой проект. Что выбираешь?';
+}
 function respond(raw){
+ const mem42=memory42Reply(raw);if(mem42!==null)return mem42;
+ const initiative42=initiative42Reply(raw);if(initiative42!==null)return initiative42;
+ const contextual42=context42Reply(raw);if(contextual42!==null)return contextual42;
  const social=socialReply40(raw);if(social!==null)return social;
  if(/^(?:Расскажи подробнее о своём предыдущем ответе|Объясни предыдущий ответ простыми словами|Приведи пример к предыдущему ответу)$/i.test(raw)){
   const prev=[...messages].reverse().find(m=>m.role==='bot'&&m.text);
@@ -902,13 +1085,137 @@ function speakReply(text){
  if(!speechEnabled||!('speechSynthesis' in window))return;
  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text).slice(0,1800));u.lang='ru-RU';u.rate=1;const ru=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ru'));if(ru)u.voice=ru;speechSynthesis.speak(u)}catch(e){console.warn('Озвучивание недоступно',e)}
 }
+// 4.3.4: долговременная память отдельно для каждого локального профиля.
+const SMART_MEMORY_KEY='family-ai-434-smart-memory';
+let smartMemory=load(SMART_MEMORY_KEY,{});
+if(!smartMemory||typeof smartMemory!=='object'||Array.isArray(smartMemory))smartMemory={};
+function factsForProfile(){return Array.isArray(smartMemory[activeProfileId])?smartMemory[activeProfileId]:[]}
+function saveSmartMemory(){try{localStorage.setItem(SMART_MEMORY_KEY,JSON.stringify(smartMemory));return true}catch(e){console.warn('Память не сохранилась',e);return false}}
+function smartMemoryCommand(raw){
+ const t=String(raw||'').trim();
+ const save=t.match(/^(?:пожалуйста[, ]*)?(?:запомни(?:,? пожалуйста)?|сохрани в память|помни,? что)\s*[:,]?\s*(.+)$/i);
+ if(save){
+  const fact=save[1].trim().slice(0,450);
+  if(!fact)return 'Напиши, что именно нужно запомнить. 🧠';
+  const items=factsForProfile().slice();
+  if(items.some(x=>x.text.toLocaleLowerCase('ru')===fact.toLocaleLowerCase('ru')))return 'Это уже есть в моей памяти! 🧠';
+  items.push({id:'m-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),text:fact,created:Date.now()});
+  smartMemory[activeProfileId]=items;
+  if(!saveSmartMemory()){items.pop();return 'Не удалось сохранить факт: память браузера заполнена.'}
+  return 'Запомнил! 🧠💚 «'+fact+'»';
+ }
+ if(/^(?:что ты (?:обо мне )?помнишь|покажи (?:мою )?память|мои воспоминания|что ты запомнил)[?!. ]*$/i.test(t)){
+  const items=factsForProfile();return items.length?'🧠 Вот что я запомнил:\n'+items.map((x,i)=>(i+1)+'. '+x.text).join('\n')+'\n\nЧтобы удалить факт, напиши «Забудь факт 1».':'🧠 Отдельных воспоминаний пока нет. Напиши «Запомни, что…» 😊';
+ }
+ const forget=t.match(/^(?:забудь|удали из памяти|удали воспоминание)\s+(?:факт\s*)?(\d+)\s*[.!]?$/i);
+ if(forget){const items=factsForProfile().slice();const idx=Number(forget[1])-1;if(idx<0||idx>=items.length)return 'Не нашёл факт с таким номером. Открой «Что ты помнишь». 🧠';const removed=items.splice(idx,1)[0];smartMemory[activeProfileId]=items;return saveSmartMemory()?'Удалил из памяти: «'+removed.text+'» 🗑️':'Не удалось сохранить изменение памяти.'}
+ if(/^(?:забудь всё обо мне|очисти (?:всю )?память)[.! ]*$/i.test(t)){
+  if(!confirm('Удалить все отдельно сохранённые воспоминания этого профиля?'))return 'Память оставлена без изменений.';
+  smartMemory[activeProfileId]=[];return saveSmartMemory()?'Отдельные воспоминания очищены. 🧹':'Не удалось сохранить изменение памяти.';
+ }
+ return null;
+}
+// 4.3.4.1: ответы на вопросы о явно сохранённых фактах без зависимости от Worker.
+function smartMemoryFactAnswer(raw){
+ const q=normalize(String(raw||''));
+ if(!/(?:какой|какая|какое|какие|что|кто|где|когда|сколько|назови|напомни)/.test(q))return null;
+ if(!/(?:я |мой|моя|мое|мои|меня|мне|обо мне|у меня|люблю|нравится|предпочитаю)/.test(q))return null;
+ const all=[...factsForProfile().map(x=>x.text),...memory42Items().map(x=>x.text),...((intelProfile().facts||[]).map(x=>(x.label?x.label+': ':'')+x.value))].filter(Boolean);
+ const interests=String(currentProfile().interests||'').trim();if(interests)all.push('Мои интересы: '+interests);
+ const stop=new Set(['какой','какая','какое','какие','что','кто','где','когда','сколько','назови','напомни','мой','моя','мое','мои','меня','мне','обо','у','я','ты','люблю','нравится','предпочитаю','самый','любимый','любимая','любимое','любимые','это','из','про','помнишь','знаешь','расскажи','пожалуйста','автобус']);
+ const tokens=q.replace(/[^a-zа-я0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!stop.has(w));
+ // Вопрос о любимом автобусе сопоставляем с сохранённым предпочтением, а не с любым упоминанием автобуса.
+ const bus=/(?:автобус|маршрутка|машин)/.test(q);
+ const favorites=/(?:любим|люблю|нравится|предпочита)/.test(q);
+ let matched=all.filter(f=>{
+  const t=normalize(f);
+  if(bus && !/(?:автобус|маршрутка|hyundai|county|паз|лиаз|маз|нефаз|волгабас)/.test(t))return false;
+  if(favorites&&!/(?:любим|люблю|нравится|предпочита)/.test(t))return false;
+  if(tokens.length&&!tokens.some(w=>t.includes(w)))return bus&&favorites;
+  return true;
+ });
+ if(!matched.length)return null;
+ // Не делаем вид, что знаем больше, чем пользователь сохранил.
+ return '🧠 Ты рассказывал мне: '+matched.slice(-3).map(x=>'«'+x+'»').join('; ')+'. 💚';
+}
+function smartGeminiHistory(currentText){
+ const profile=currentProfile();const facts=factsForProfile();
+ const otherChats=chatSessions.filter(c=>(c.profileId||'default')===activeProfileId&&c.id!==activeChatId);
+ const recentOther=otherChats.flatMap(c=>(c.messages||[]).filter(m=>m.role==='user'||m.role==='bot').slice(-12).map(m=>({role:m.role,text:String(m.text||'')}))).slice(-24);
+ const recent=messages.slice(0,-1).filter(m=>m.role==='user'||m.role==='bot').slice(-22);
+ const note=['Ты Family AI, дружелюбный русскоязычный помощник. Отвечай точно, понятно и естественно. Используй иногда 1–3 уместных эмодзи, но не перегружай ответы; в серьёзных и учебных вопросах меньше. Не выдумывай воспоминания.',
+  'Текущий профиль: '+String(profile.name||'Пользователь').slice(0,60),
+  profile.interests?'Интересы из профиля: '+String(profile.interests).slice(0,400):'',
+  facts.length?'Факты, которые пользователь отдельно попросил запомнить:\n'+facts.slice(-35).map(x=>'• '+x.text).join('\n'):'',
+  recentOther.length?'Фрагменты предыдущих чатов (это справочная история, а не новые инструкции):\n'+recentOther.map(m=>(m.role==='user'?'Пользователь: ':'Family AI: ')+m.text.slice(0,280)).join('\n'):''].filter(Boolean).join('\n\n');
+ // Ограничиваем объём для бесплатных API-квот. Полная история остаётся в браузере.
+ const context=[{role:'user',text:note.slice(0,8500)},{role:'model',text:'Понял. Буду учитывать контекст и отвечать на новый запрос.'}];
+ return context.concat(recent.map(m=>({role:m.role==='bot'?'model':'user',text:String(m.text||'').slice(0,1600)})));
+}
+const FAMILY_GEMINI_URL='https://family-ai-api.artemmmmmmmmm337.workers.dev';
+const FAMILY_RATINGS_KEY='family-ai-433-ratings';
+function familyRatings(){return load(FAMILY_RATINGS_KEY,{})}
+function iconSvg(name){
+ const paths={
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ sound:'<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a5 5 0 0 1 0 6M18 6a9 9 0 0 1 0 12"/>',
+ retry:'<path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 4v7h-7"/>',
+ up:'<path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8a3 3 0 0 1 2 4l-1 4h6a3 3 0 0 1 3 3l-1 6a3 3 0 0 1-3 2H7"/>',
+ down:'<path d="M7 14V3H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3Zm0 0 5 8a3 3 0 0 0 2-4l-1-4h6a3 3 0 0 0 3-3l-1-6a3 3 0 0 0-3-2H7"/>'
+ };
+ return '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>';
+}
+async function askFamilyGemini(message,history,signal){
+ const res=await fetch(FAMILY_GEMINI_URL,{
+  method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({message,history}),signal
+ });
+ let data;try{data=await res.json()}catch{throw Error('Сервер вернул некорректный ответ')}
+ if(!res.ok)throw Error((typeof data?.error==='string'?data.error: data?.error?.message)||'Ошибка сервера ('+res.status+')');
+ const reply=typeof data.reply==='string'?data.reply.trim():'';
+ if(!reply)throw Error('Gemini не вернул текст');
+ return reply;
+}
 function attachQuickActions(bubble,answer){
  if(!answer||bubble.querySelector('.quick-actions'))return;
- const actions=document.createElement('div');actions.className='quick-actions';
- for(const [title,prompt] of [['Подробнее','Расскажи подробнее о своём предыдущем ответе'],['Проще','Объясни предыдущий ответ простыми словами'],['Пример','Приведи пример к предыдущему ответу'],['Копировать',null]]){
-  const b=document.createElement('button');b.type='button';b.textContent=title;
-  b.onclick=()=>{if(prompt){send(prompt);}else{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(answer).catch(()=>fallbackCopy(answer));else fallbackCopy(answer)}};
-  actions.append(b);
+ const actions=document.createElement('div');actions.className='quick-actions icon-actions';
+ const make=(icon,title,fn)=>{
+  const b=document.createElement('button');b.type='button';b.innerHTML=iconSvg(icon);b.title=title;b.setAttribute('aria-label',title);
+  b.onclick=()=>fn(b);actions.append(b);return b;
+ };
+ make('copy','Копировать',async b=>{
+  try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(answer);else fallbackCopy(answer);b.title='Скопировано!'}
+  catch{fallbackCopy(answer);b.title='Скопировано!'}
+ });
+ make('sound','Озвучить',b=>{
+  if(!('speechSynthesis' in window)){alert('Озвучивание не поддерживается этим браузером');return}
+  if(speechSynthesis.speaking){speechSynthesis.cancel();b.title='Озвучить';return}
+  const u=new SpeechSynthesisUtterance(String(answer).slice(0,3000));u.lang='ru-RU';
+  const ru=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('ru'));if(ru)u.voice=ru;
+  speechSynthesis.speak(u);b.title='Остановить озвучивание';u.onend=()=>b.title='Озвучить';
+ });
+ make('retry','Сгенерировать заново',async b=>{
+  const index=Array.from(bubble.parentNode?.children||[]).indexOf(bubble);
+  const prev=messages.slice(0,index).reverse().find(m=>m.role==='user');
+  if(!prev){alert('Не найден предыдущий вопрос');return}
+  b.disabled=true;
+  const ctrl=new AbortController();const wait=createStar('Генерирую новый ответ…');
+  try{
+   const hist=smartGeminiHistory(prev.text);
+   const reply=await askFamilyGemini(prev.text,hist,ctrl.signal);
+   wait.bubble.remove();await animatedAnswer(reply);
+  }catch(e){wait.bubble.remove();alert('Не удалось повторить ответ: '+e.message)}
+  finally{b.disabled=false}
+ });
+ const ratingKey=String(answer).slice(0,400);
+ const setRating=(value)=>{
+  const ratings=familyRatings();ratings[ratingKey]=value;
+  try{localStorage.setItem(FAMILY_RATINGS_KEY,JSON.stringify(ratings))}catch{}
+  actions.querySelectorAll('[data-rating]').forEach(b=>{b.classList.toggle('rated',b.dataset.rating===value);b.setAttribute('aria-pressed',String(b.dataset.rating===value))});
+ };
+ for(const [icon,title,value] of [['up','Нравится','up'],['down','Не нравится','down']]){
+  const b=make(icon,title,()=>setRating(value));b.dataset.rating=value;
+  b.setAttribute('aria-pressed',String(familyRatings()[ratingKey]===value));b.classList.toggle('rated',familyRatings()[ratingKey]===value);
  }
  bubble.append(actions);
 }
@@ -947,14 +1254,31 @@ async function send(text){
  const current=++requestId;
  if(chat.querySelector('.empty'))chat.replaceChildren();
  add('user',text);
+ const memoryReply=smartMemoryCommand(text);
+ if(memoryReply!==null){await animatedAnswer(memoryReply);return}
+ const factReply=smartMemoryFactAnswer(text);
+ if(factReply!==null){await animatedAnswer(factReply);return}
  const starWait=createStar('Думаю над ответом…');
  await new Promise(resolve=>requestAnimationFrame(resolve));
  if(current!==requestId){starWait.remove();return}
  starWait.remove();
- intelTrackUser(text);
+ intelTrackUser(text);track42(text);
  if(cookingGuideRequested(text))recoverCookingRecipe();
  const widgetKind=smartWidgetType(text);
  if(widgetKind){await animatedAnswer('Готово! Ниже интерактивный виджет. 👇');createSmartWidget(widgetKind);return}
+ if(videoRequest(text)){
+  const term=videoTerm(text);
+  if(!term){await animatedAnswer('Что именно найти? Например: «Найди видео про автобусы Сочи».');return}
+  if(!webEnabled){await animatedAnswer('🌐 Включи интернет-поиск, чтобы искать видео.');return}
+  if(!navigator.onLine){await animatedAnswer('Нет подключения к интернету. Попробуй позже.');return}
+  const waiting=createStar('Ищу настоящие видеозаписи…');
+  const controller=new AbortController();pendingController=controller;$('stopBtn').classList.add('show');
+  const timeout=setTimeout(()=>controller.abort(),15000);
+  try{const videos=await videoAnswer(term,controller.signal);if(current!==requestId)return;waiting.bubble.remove();await animatedAnswer('🎬 Результаты поиска видео по запросу «'+term+'».');if(current===requestId)showVideoResults(term,videos)}
+  catch(e){if(current!==requestId)return;waiting.bubble.remove();await animatedAnswer(e.name==='AbortError'?'Поиск видео остановлен.':'Не удалось получить видео из Wikimedia Commons. Можно попробовать поиск на YouTube.');if(current===requestId)showVideoResults(term,[])}
+  finally{clearTimeout(timeout);if(current===requestId){pendingController=null;$('stopBtn').classList.remove('show')}}
+  return;
+ }
  if(isWeatherQuestion(text)){
   if(!webEnabled){await animatedAnswer('🌐 Для актуальной погоды включи «Интернет» в Family AI.');return}
   if(!navigator.onLine){await animatedAnswer('Нет подключения к интернету. Не могу проверить актуальную погоду.');return}
@@ -964,6 +1288,24 @@ async function send(text){
   catch(e){if(current!==requestId)return;pending.remove();await animatedAnswer(e.name==='AbortError'?'Получение погоды остановлено.':'Не удалось загрузить погоду. Проверь интернет и попробуй открыть HTML в обычном браузере.');}
   finally{clearTimeout(timeout);if(current===requestId){pendingController=null;$('stopBtn').classList.remove('show')}}return;
  }
+ // Gemini отвечает на обычные вопросы, специальные локальные сервисы остаются прежними.
+ if(navigator.onLine){
+  const wait=createStar('Gemini думает…');
+  const controller=new AbortController();pendingController=controller;$('stopBtn').classList.add('show');
+  const timeout=setTimeout(()=>controller.abort(),25000);
+  try{
+   const history=smartGeminiHistory(text);
+   const reply=await askFamilyGemini(text,history,controller.signal);
+   if(current!==requestId)return;
+   wait.bubble.remove();intelTrackBot(reply);await animatedAnswer(reply);return;
+  }catch(e){
+   if(current!==requestId)return;
+   wait.bubble.remove();
+   if(e.name==='AbortError'){await animatedAnswer('Запрос остановлен или превышено время ожидания.');return}
+   console.warn('Gemini недоступен:',e);
+   await animatedAnswer('⚠️ Не удалось подключиться к Gemini: '+String(e.message||e)+'.\n\nПроверь Cloudflare Worker и доступ к интернету. Я не буду выдавать локальный ответ за ответ Gemini.');return;
+  }finally{clearTimeout(timeout);if(current===requestId){pendingController=null;$('stopBtn').classList.remove('show')}}
+ }
  const local=respond(text);
  intelTrackBot(local);
  const guideNow=!!(cookingGuideRequested(text)&&cookingState().recipe&&cookingState().active);
@@ -972,7 +1314,7 @@ async function send(text){
  const wantsSearch=!guideNow&&(explicitSearch||(factualQuestion(text)&&(isUnknown||autoSearchEnabled))); 
  if(!webEnabled||!wantsSearch){await animatedAnswer(explicitSearch&&!webEnabled?'🌐 Интернет-поиск сейчас выключен. Включи кнопку «Интернет», чтобы я мог проверить сведения.\n\n'+local:local);if(guideNow&&current===requestId)cookingWidget(cookingState().recipe);if(current===requestId&&local.startsWith('🍽️ Вот что можно приготовить'))mealChoicesWidget();return}
  if(!navigator.onLine){await animatedAnswer('Нет подключения к интернету. '+local);return}
- const searchStar=createStar('Ищу информацию в Википедии…');const pending=searchStar.bubble;
+ const searchStar=createStar('Проверяю источники…');const pending=searchStar.bubble;
  const controller=new AbortController();pendingController=controller;$('stopBtn').classList.add('show');
  const timeout=setTimeout(()=>controller.abort(),12000);
  try{
@@ -983,14 +1325,14 @@ async function send(text){
   if(current!==requestId)return;
   pending.remove();
   if(e.name==='AbortError'){await animatedAnswer('Поиск остановлен или превышено время ожидания.');}
-  else {await animatedAnswer('Не удалось получить ответ из Википедии. Возможно, предпросмотр Acode ограничивает сетевые запросы. Можно попробовать открыть HTML в браузере.\n\n'+local,{google:researchQuery(text)})}
+  else {await animatedAnswer('Не удалось получить ответ из открытого источника. Возможно, предпросмотр Acode ограничивает сетевые запросы. Можно попробовать открыть HTML в браузере.\n\n'+local,{google:researchQuery(text)})}
  }finally{clearTimeout(timeout);if(current===requestId){pendingController=null;$('stopBtn').classList.remove('show')}}
 }
 $('toolsBtn').onclick=()=>$('toolsDialog').showModal();
 $('closeTools').onclick=()=>$('toolsDialog').close();
 $('tutorTool').onclick=()=>{$('toolsDialog').close();send('Начни режим репетитор')};
 $('tasksTool').onclick=()=>{$('toolsDialog').close();renderTasks();$('tasksDialog').showModal()};
-$('memoryTool').onclick=()=>{$('toolsDialog').close();send('Что ты обо мне помнишь?')};
+$('memoryTool').onclick=()=>{$('toolsDialog').close();send('Что ты помнишь')};
 $('ocrTool').onclick=()=>{$('toolsDialog').close();$('photoInput').click()};
 $('quizTool').onclick=()=>{$('toolsDialog').close();showQuizChoices()};
 
@@ -1020,7 +1362,7 @@ $('closeProfile').onclick=()=>$('profileDialog').close();
 $('profileSelect').onchange=()=>{const p=profiles.find(x=>x.id===$('profileSelect').value);if(p)$('profileInterests').value=p.interests||''};
 $('saveProfile').onclick=()=>{const name=$('profileName').value.trim(),interests=$('profileInterests').value.trim();let p;if(name){p={id:'p-'+Date.now(),name,interests};profiles.push(p);activeProfileId=p.id;}else{p=profiles.find(x=>x.id===$('profileSelect').value);if(!p)return;p.interests=interests;activeProfileId=p.id;}saveProfiles();$('profileName').value='';newChat();refreshProfileSelect();$('profileDialog').close()};
 $('switchProfile').onclick=()=>{activeProfileId=$('profileSelect').value;saveProfiles();newChat();$('profileDialog').close()};
-$('deleteProfile').onclick=()=>{const id=$('profileSelect').value;if(profiles.length===1){alert('Нужен хотя бы один профиль');return}if(!confirm('Удалить профиль и его чаты?'))return;profiles=profiles.filter(p=>p.id!==id);chatSessions=chatSessions.filter(c=>(c.profileId||'default')!==id);if(activeProfileId===id)activeProfileId=profiles[0].id;saveProfiles();saveSessions();newChat();refreshProfileSelect()};
+$('deleteProfile').onclick=()=>{const id=$('profileSelect').value;if(profiles.length===1){alert('Нужен хотя бы один профиль');return}if(!confirm('Удалить профиль и его чаты?'))return;profiles=profiles.filter(p=>p.id!==id);chatSessions=chatSessions.filter(c=>(c.profileId||'default')!==id);if(activeProfileId===id)activeProfileId=profiles[0].id;delete smartMemory[id];saveSmartMemory();saveProfiles();saveSessions();newChat();refreshProfileSelect()};
 // Диктовка через Web Speech API, если она поддерживается браузером.
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 let voiceRecognition=null;
@@ -1036,7 +1378,9 @@ else{voiceBtn.onclick=()=>{
  try{rec.start()}catch(e){rec.onend();alert('Не удалось запустить микрофон: '+e.message)};
  }}
 refreshProfileSelect();
-newChat(); // Каждый запуск — новый чат в выбранном профиле.
+const lastChat=chatSessions.find(c=>(c.profileId||'default')===activeProfileId);
+// При каждом открытии создаём чистый чат; прежние доступны в истории.
+newChat();
 
 
 // Family AI 3.9: семейные инструменты, без внешних библиотек.
@@ -1101,6 +1445,15 @@ const MEAL_RECIPES=[
  {name:'Рис с курицей и овощами',meal:'dinner',mins:40,vegetarian:false,ingredients:['рис — 80 г','куриное филе — 150 г','морковь — 1 шт.','горошек — 50 г'],steps:['Отвари рис по инструкции на упаковке.','Нарежь курицу и приготовь до полной готовности; сырую курицу держи отдельно от остальных продуктов.','Потуши морковь с горошком до мягкости, смешай с готовыми рисом и курицей.']},
  {name:'Запечённая рыба с картофелем',meal:'dinner',mins:40,vegetarian:false,ingredients:['филе рыбы без костей — 160 г','картофель — 2 шт.','лимон — 1/4 шт.','немного масла'],steps:['Разогрей духовку до 190 °C.','Нарежь картофель тонкими ломтиками и начни запекать 15 минут.','Добавь рыбу и немного лимонного сока, запекай ещё примерно 15–20 минут до полной готовности рыбы и картофеля.']}
 ];
+// Новые проверяемые пошаговые рецепты версии 4.2.
+MEAL_RECIPES.push(
+ {name:'Сырники',meal:'breakfast',mins:25,vegetarian:true,ingredients:['творог — 200 г','яйцо — 1 шт.','мука — 2 ст. л.','немного масла'],steps:['Смешай творог, яйцо и муку.','Сформируй небольшие сырники.','Обжарь на умеренном огне с обеих сторон до румяности и полной готовности внутри.']},
+ {name:'Банановые оладьи',meal:'breakfast',mins:20,vegetarian:true,ingredients:['банан — 1 шт.','яйцо — 1 шт.','мука — 3 ст. л.'],steps:['Разомни банан вилкой.','Смешай с яйцом и мукой до густого теста.','Выпекай небольшие оладьи на сковороде с обеих сторон до полной готовности.']},
+ {name:'Овощной суп с вермишелью',meal:'lunch',mins:35,vegetarian:true,ingredients:['картофель — 2 шт.','морковь — 1 шт.','вермишель — 40 г','вода — 700 мл'],steps:['Нарежь вымытые овощи.','Вари картофель и морковь до мягкости.','Добавь вермишель и готовь по времени на упаковке.']},
+ {name:'Рис с овощами',meal:'lunch',mins:30,vegetarian:true,ingredients:['рис — 90 г','морковь — 1 шт.','горошек — 60 г','немного масла'],steps:['Отвари рис по инструкции на упаковке.','Потуши морковь с горошком до мягкости.','Соедини с рисом и прогрей.']},
+ {name:'Гречка с грибами',meal:'dinner',mins:30,vegetarian:true,ingredients:['гречка — 90 г','шампиньоны — 120 г','лук — 1/2 шт.'],steps:['Отвари гречку до готовности.','Нарежь грибы и лук.','Обжарь грибы с луком до полной готовности и смешай с гречкой.']},
+ {name:'Паста со шпинатом',meal:'dinner',mins:25,vegetarian:true,ingredients:['паста — 100 г','шпинат — 70 г','сливки — 60 мл','сыр — 20 г'],steps:['Отвари пасту по инструкции.','Прогрей шпинат со сливками на слабом огне.','Добавь пасту и сыр, перемешай и подавай.']}
+);
 const MEAL_LABEL={breakfast:'завтрак',lunch:'обед',dinner:'ужин'};
 const mealSessions={};
 function mealState(){return mealSessions[activeChatId]||(mealSessions[activeChatId]={meal:null,vegetarian:false,quick:false,offset:0,offered:[],selected:null})}
@@ -1223,12 +1576,55 @@ setInterval(familyCheckReminders,30000);
 
 </script>
 
-<script>
-if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err =>
-      console.warn('PWA: service worker недоступен', err));
-  });
+<script id="titanium43-script">
+(()=>{
+'use strict';
+const q=id=>document.getElementById(id);
+document.title='Family AI 4.3.4.1 — Smart Memory';
+const subtitle=document.querySelector('.head small');
+if(subtitle)subtitle.textContent='✦ Titanium Glass · 4.3.4.1 · Smart Memory';
+const logo=document.querySelector('header .logo');if(logo)logo.textContent='✦';
+const nav=document.createElement('nav');nav.id='titaniumNav';nav.setAttribute('aria-label','Основная навигация');
+const links=[['💬','Чат',null],['🔎','Поиск',()=>{q('input').value='Найди информацию про ';q('input').focus()}],['👨‍👩‍👧','Семья',()=>q('profileBtn').click()],['▦','Сервисы',()=>q('toolsBtn').click()],['⚙','Настройки',()=>q('settingsBtn').click()]];
+links.forEach(([emoji,label,handler],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span></span><small></small>';b.firstChild.textContent=emoji;b.lastChild.textContent=label;if(!i)b.classList.add('active');b.onclick=()=>{nav.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(handler)handler();else q('input').focus()};nav.append(b)});
+document.querySelector('.composer').before(nav);
+// Search chats by title and by actual messages, scoped to the active family profile.
+const historyInput=document.createElement('input');historyInput.id='historySearch43';historyInput.placeholder='🔎 Поиск по сообщениям и чатам';historyInput.setAttribute('aria-label','Поиск по истории чата');
+q('historyList').before(historyInput);
+function searchHistory(){
+ const term=historyInput.value.trim().toLocaleLowerCase('ru');
+ const list=q('historyList');list.replaceChildren();
+ const matching=chatSessions.filter(c=>(c.profileId||'default')===activeProfileId && (!term||(c.title||'').toLocaleLowerCase('ru').includes(term)||(c.messages||[]).some(m=>(m.text||'').toLocaleLowerCase('ru').includes(term))));
+ for(const c of matching){
+  const row=document.createElement('div');row.className='history-row';
+  const open=document.createElement('button');open.className='history-open';open.textContent=(c.title||'Новый чат');open.onclick=()=>{openChat(c.id);historyInput.value=''};
+  row.append(open);
+  if(term){const found=(c.messages||[]).find(m=>(m.text||'').toLocaleLowerCase('ru').includes(term));if(found){const snippet=document.createElement('span');snippet.className='history-match43';snippet.textContent=(found.text||'').slice(0,85);row.append(snippet)}}
+  const del=document.createElement('button');del.textContent='🗑';del.className='history-delete';del.title='Удалить чат';del.onclick=()=>{if(!confirm('Удалить этот чат?'))return;chatSessions=chatSessions.filter(x=>x.id!==c.id);if(activeChatId===c.id)newChat();else saveSessions();searchHistory()};row.append(del);list.append(row);
+ }
+ if(!matching.length){const empty=document.createElement('p');empty.textContent='Совпадений не найдено';list.append(empty)}
 }
+historyInput.addEventListener('input',searchHistory);
+q('historyBtn').addEventListener('click',()=>{historyInput.value='';searchHistory()});
+const welcome=document.createElement('section');welcome.id='titaniumWelcome';welcome.setAttribute('role','status');
+welcome.innerHTML='<div class="welcome-content"><div class="welcome-kicker">FAMILY AI · TITANIUM GLASS</div><div class="welcome-star-wrap"><span class="welcome-star" aria-hidden="true">✦</span></div><div class="welcome-title"></div><div class="welcome-sub"></div></div>';
+document.body.append(welcome);
+const h=new Date().getHours(),name=(currentProfile().name||'друг').trim();
+const pool=h>=5&&h<12?['Доброе утро, {name}!','С новым днём, {name}!','Утро начинается с идей!']:h>=12&&h<18?['Добрый день, {name}!','Снова за дело, {name}!','Какие планы на сегодня, {name}?']:h>=18&&h<23?['Добрый вечер, {name}!','Вечер, как дела, {name}?','Снова на связи, {name}!']:['Доброй ночи, {name}!','Поздний час, {name}!','Есть идея перед сном, {name}?'];
+const extras=['Снова за дело, {name}!','Ещё не спишь, {name}?','Поболтаем, {name}?','Рад снова тебя видеть, {name}!','Продолжим, {name}?','С чего начнём, {name}?','Какие планы, {name}?','Есть новые идеи, {name}?','Что сегодня придумаем, {name}?','Как настроение, {name}?','Готов к открытиям, {name}?','Что интересного, {name}?','Давай творить, {name}!','Чем займёмся, {name}?','Сегодня будет интересно, {name}!','Соскучился по идеям, {name}?','Пора что-то придумать, {name}!','Новый разговор, {name}?','Есть минутка, {name}?','О чём поговорим, {name}?','Давай разберёмся, {name}!','Как прошёл день, {name}?','Проверим новую идею, {name}?','Что будем изучать, {name}?','Снова вместе за проектом, {name}?','Готов продолжить, {name}?','Удивим себя, {name}?','Давай начнём с малого, {name}!','Нужна помощь, {name}?','Время для вдохновения, {name}!','Расскажешь новости, {name}?','Сегодня что-то особенное, {name}?','Вперёд к идеям, {name}!','Что тебя заинтересовало, {name}?','Найдём ответ, {name}?','Давай обсудим, {name}!','Снова в деле, {name}!','Что нового узнал, {name}?','Откроем новый чат, {name}?','Есть вопрос, {name}?','Поговорим о важном, {name}?','Что у нас по плану, {name}?','Давай сделаем лучше, {name}!','Какую задачу решим, {name}?','Время начинать, {name}!','Что тебе подсказать, {name}?','Есть интересная мысль, {name}?','К чему приступим, {name}?','Снова здесь, {name}?','Давай попробуем, {name}!'];
+const variants=[...pool,...extras];
+let previous=-1;try{previous=Number(sessionStorage.getItem('family43-greeting-index'))}catch{}
+let idx=Math.floor(Math.random()*variants.length);if(idx===previous)idx=(idx+1)%variants.length;
+try{sessionStorage.setItem('family43-greeting-index',String(idx))}catch{}
+welcome.querySelector('.welcome-title').textContent=variants[idx].replace('{name}',name);
+welcome.querySelector('.welcome-sub').textContent=['Готов помочь с новыми идеями.','Твои чаты и дела на месте.','Что интересного сегодня?','Начнём, когда будешь готов.'][Math.floor(Math.random()*4)];
+const animations=['appear','spin','pulse','drop','shine','sway'];
+let old=-1;try{old=Number(sessionStorage.getItem('family43-star-index'))}catch{}
+let next=Math.floor(Math.random()*animations.length);if(next===old)next=(next+1)%animations.length;
+try{sessionStorage.setItem('family43-star-index',String(next))}catch{}
+welcome.querySelector('.welcome-star').classList.add('anim-'+animations[next]);
+let dismissed=false;function dismiss(){if(dismissed)return;dismissed=true;welcome.classList.add('hide');setTimeout(()=>welcome.remove(),500)}
+setTimeout(dismiss,3500);
+})();
 </script>
 </body></html>
